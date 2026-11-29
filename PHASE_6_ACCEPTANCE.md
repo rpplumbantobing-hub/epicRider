@@ -17,10 +17,10 @@
 | A3 | Event Assignment is a separate relation from User, Membership and Role | Prisma schema + FK/unique constraints + tests | NOT ASSESSED |
 | A4 | Owner can manage events and assignments; non-owner member sees only assigned events | policy/guard + HTTP integration matrix | NOT ASSESSED |
 | A5 | Member with multiple assignments can switch event context; every target is re-authorized server-side | UI test + negative API tests | NOT ASSESSED |
-| A6 | Owner-approved IA map defines one canonical location for each core navigation item; Home/Event/Asset/Team/Profile labels and destinations are represented consistently | Explicit owner approval recorded in the IA map section of `PHASE_6_IMPLEMENTATION_PLAN.md` + navigation tests + desktop/mobile screenshots | NOT ASSESSED |
+| A6 | Owner-approved conceptual IA preserves exactly three license tiers (miniRider, maxRider, ISOrider), treats hiRider as a separate recruitment/service-offering portal, distinguishes Workspace (business organization) from its multiple internal Teams, defines shared Home/Event/Asset/Team/Profile core navigation, and keeps platform/channel surfaces separate; concrete URLs remain engineering decisions | Owner approval evidence dated 2026-11-30 in `PHASE_6_IMPLEMENTATION_PLAN.md` + terminology/route review + navigation tests + desktop/mobile screenshots | NOT ASSESSED |
 | A7 | Asset navigation is an honest Phase 8 unavailable state; no fake asset CRUD/data | UI test + manual anti-mock review | NOT ASSESSED |
-| A8 | Existing Team/membership and Profile/account routes remain reachable and regressions pass | route/component/integration tests | NOT ASSESSED |
-| A9 | REQ-003 is not marked fully VERIFIED while Asset functionality remains deferred | traceability + roadmap review | NOT ASSESSED |
+| A8 | Workspace-level membership/invitation and Profile/account behavior remain reachable; Workspace is not conflated with an internal Team, and no incomplete WorkspaceDetail surface is misrepresented as full Team management | route/component/integration tests + UX/terminology review | NOT ASSESSED |
+| A9 | REQ-003 is not marked fully VERIFIED while Asset functionality remains deferred | traceability + roadmap review | NOT ASSESSED |\n| A10 | Public Website, Developer Portal (hanielberg.com), License & Extension Shop, Public Store and Developer Equipment Store remain separate platform/channel surfaces; Developer Equipment Store content/control is centralized through Hanielberg IO and is not implemented as per-Workspace master data in Phase 6 | IA boundary review + scope scan; no Phase 6 commerce/store implementation | NOT ASSESSED |
 
 ## B. Data model and migration integrity
 
