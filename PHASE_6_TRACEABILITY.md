@@ -1,6 +1,8 @@
 # PHASE 6 TRACEABILITY — epicRider
 
-**Baseline:** `bec9911862470796354e3175486b36d1b9d4a75e`  
+**Entry Gate evidence baseline:** `bec9911862470796354e3175486b36d1b9d4a75e` (historical gate evidence; not the implementation checkout)  
+**Implementation source baseline:** `8283e19945fbd852742f42d6ae7618e829caab94`  
+**Workspace-start HEAD:** to be recorded from the exact owner/ChatGPT-supplied canonical `main` SHA at execution handoff  
 **Status:** Planned traceability; implementation evidence is NOT YET ASSESSED.  
 **Authority:** `MASTER_CONTROL.md`, `ROADMAP.md`, `REQUIREMENTS.md`, `USE_CASES.md`, `UX_REQUIREMENTS.md`, `DATA_MODEL_CONCEPT.md`, `AUTHORIZATION_MODEL.md`, `API_ARCHITECTURE.md`.
 

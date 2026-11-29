@@ -3,18 +3,42 @@
 
 You are implementing Phase 6 of epicRider in the existing z.ai workspace. The owner has explicitly authorized Phase 6 after the Entry Gate and Acceptance Pack were prepared and verified.
 
-### Canonical baseline — mandatory
+### Canonical baselines — mandatory distinction
 
+There are two different baselines. Do not conflate them:
+
+**A. Entry Gate evidence baseline (historical; immutable evidence reference)**
 - Repository: `rpplumbantobing-hub/epicRider`
-- Canonical branch: `main`
-- Required baseline commit: `bec9911862470796354e3175486b36d1b9d4a75e`
+- Canonical branch at gate verification: `main`
+- Entry Gate evidence commit: `bec9911862470796354e3175486b36d1b9d4a75e`
+- This is the historical source baseline against which the Entry Gate findings and owner authorization were recorded. Keep it as evidence; do not rewrite the Entry Gate or pretend the later documents existed at this commit.
+
+**B. Phase 6 implementation source baseline and permitted governance revision**
+- Canonical source baseline: `8283e19945fbd852742f42d6ae7618e829caab94`.
+- This is the immutable repository source baseline on which the Phase 6 governance pack was published. The Phase 6 implementation must preserve its Phase 4/5 behavior and begin from this source state.
+- The approved governance-only correction to this execution prompt is identified by the stable in-file revision marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
+- The actual implementation workspace must be created from the canonical `main` HEAD explicitly supplied by the owner/ChatGPT at handoff. Record that exact workspace-start SHA; do not assume it will remain `8283e19`.
+- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed paths are `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`. The execution prompt must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or missing/different marker is a STOP condition. Before handoff, the owner/ChatGPT must independently compare the complete contents of all four files with the reviewed PR versions; the exact workspace-start SHA then pins the complete workspace tree. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
+- The four commits from the Entry Gate evidence baseline to the source baseline contain publication of the Phase 6 governance pack and related documentation updates. The Phase 6 files listed below therefore must be read from the workspace-start commit, not from `bec9911`.
+
+**Required Phase 6 documents at the workspace-start commit**
 - Entry gate: `PHASE_6_ENTRY_GATE.md`
 - Acceptance: `PHASE_6_ACCEPTANCE.md`
 - Plan: `PHASE_6_IMPLEMENTATION_PLAN.md`
 - Traceability: `PHASE_6_TRACEABILITY.md`
-- Governing rules: `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
+- Execution prompt: `PHASE_6_ZAI_EXECUTION_PROMPT.md`
+- Governing rules: `AGENTS.md`, `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
 
-First verify the workspace HEAD and working tree. If the source baseline is not exactly the required commit or contains unreviewed changes, STOP and report the actual state. Do not silently rebase, reset, clean or overwrite the workspace.
+First verify all workspace baselines and the working tree:
+1. The workspace HEAD must exactly equal the owner/ChatGPT-supplied workspace-start SHA recorded at handoff.
+2. That commit must descend from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
+3. The diff from source baseline to workspace-start must contain only these four paths: `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`; the execution prompt must contain marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. The owner/ChatGPT must verify all four complete file contents against the reviewed PR before handoff.
+4. The working tree must be clean.
+5. All required Phase 6 documents and `AGENTS.md` must be present at workspace-start.
+
+If any condition is not met, STOP and report the actual HEAD, branch, working-tree status, ancestry result, changed paths and prompt blob. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance. The source baseline `8283e19` remains the code baseline; these four explicitly allowlisted Phase 6 governance files are the only permitted governance-only delta; the owner-supplied workspace-start SHA identifies the exact checkout used.
+
+The Entry Gate's historical baseline remains `bec9911`. This baseline clarification is a documentation correction only: it does not reopen or re-run owner authorization, change the approved Phase 6 scope, change acceptance criteria, ratify an ADR, or close an OD.
 
 ### Absolute operating rules
 
@@ -99,10 +123,14 @@ Do NOT implement:
 ### Required work sequence
 
 **Stage 1 — Preflight**
-- Verify exact HEAD, clean status, tree and existing app routes.
-- Inspect relevant docs and existing patterns again; report any drift from the baseline.
+- Verify repository identity, branch, exact owner/ChatGPT-supplied workspace-start HEAD, clean status and tree.
+- Verify that workspace-start descends from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
+- Verify that the only source-to-workspace-start path changes are the four explicitly allowlisted Phase 6 governance files, with the execution prompt containing `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
+- Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
+- Confirm that all required Phase 6 documents and `AGENTS.md` are present at workspace-start. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
+- Inspect relevant docs and existing patterns again; report any drift from the implementation baseline.
 - Inventory all intended files and migration impacts before coding.
-- If any conflict with the gate is found, stop and report before changing files.
+- If the workspace HEAD, working tree, required documents, or any scope/governance rule conflicts with this prompt, stop and report before changing files.
 
 **Stage 2 — Design and migration**
 - Write a concise design note for Event/EventAssignment schema and API boundary.
@@ -148,7 +176,7 @@ Run full Phase 4/5 regression and targeted Phase 6 tests. No skipped/focused tes
 ### Required final response from z.ai
 
 Return:
-1. exact baseline HEAD and final working HEAD;
+1. exact historical Entry Gate evidence baseline, exact implementation source baseline, approved prompt revision marker, owner-supplied workspace-start HEAD, and final working HEAD;
 2. list of changed/new files and concise diff summary;
 3. schema/migration review and migration test evidence;
 4. authorization matrix results including negative tests;
