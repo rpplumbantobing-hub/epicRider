@@ -21,7 +21,7 @@ epicRider has exactly **three license tiers**:
 
 This is a closed set. No other portal, store, extension, capability, or channel is a fourth tier.
 
-**hiRider is a separate portal, not a license tier and not a license capability/tier.** Its purpose is to connect:
+**hiRider is a separate portal, not a license, license tier, or tier capability.** It has its own portal information architecture and is outside the epicRider Workspace tier-navigation hierarchy. Its purpose is to connect:
 
 - Workspace owners/operators who need to recruit or find crew for their business and operational needs; and
 - crew/users who want to offer, showcase, promote or market their services, skills, capabilities and experience.
@@ -42,7 +42,7 @@ Therefore:
 - Team navigation and Team management refer to the internal teams that exist within that Workspace.
 - Workspace-level membership/invitation management must not be silently relabeled as a complete Team-management experience.
 - The existing `/workspaces/[workspaceId]` route is verified as a Workspace-level `WorkspaceDetail` surface currently handling membership and invitations. Preserve it and its behavior. It is **not automatically approved as the final Team destination**.
-- The conceptual distinction does not by itself approve a Team data model, team membership rules, additional roles, or schema changes. Inspect the existing domain model and controlling documents before proposing those details; do not invent them during Phase 6.
+- The current Phase 6 scope does not approve or define a separate Team data model, team membership rules, Team-specific permissions, additional roles, or schema changes. Inspect the existing domain model and controlling documents before proposing those details; do not invent them during Phase 6. A Workspace remains the tenant root; do not assume that a Team aggregate/table already exists.
 
 ### 3. Core epicRider workspace navigation
 
@@ -55,7 +55,7 @@ The labels and core navigation principle remain consistent across miniRider, max
 - **Home** — Workspace-scoped operational overview.
 - **Event** — Workspace events and the actor-authorized event context.
 - **Asset** — asset destination; Phase 6 must show only an honest unavailable state because Asset CRUD is Phase 8.
-- **Team** — internal teams within the Workspace. Do not conflate Team with the Workspace entity or assume the current WorkspaceDetail page is already a complete Team experience.
+- **Team** — internal teams within the Workspace. Do not conflate Team with the Workspace entity or assume the current WorkspaceDetail page is already a complete Team experience. Phase 6 must not invent Team CRUD or a Team data model. If no genuine Team destination exists in the verified baseline, retain the Team navigation item but show an honest not-yet-available state (or stop and report if this cannot be done without inventing a route/domain contract); never redirect it to WorkspaceDetail.
 - **Profile** — the signed-in user's profile/session surface; preserve its global-user scope.
 
 ISOrider may add an IMS-specific navigation group when the relevant IMS capability and phase are authorized. This is an additive tier capability, not a replacement for the shared core navigation. Do not pull IMS implementation into Phase 6.
@@ -89,11 +89,11 @@ These are current-state observations, not a decision to pin future URL paths.
 
 ### 6. Phase 6 implementation slice and route safety
 
-Phase 6 remains limited to the authorized Home/dashboard and Event foundation plus the five-item core navigation shell. The Team item must respect the Workspace-versus-Team distinction above; reuse existing Workspace membership/invitation behavior where appropriate, but do not falsely represent it as full Team management. Asset remains an honest Phase 8 unavailable state.
+Phase 6 remains limited to the authorized Home/dashboard and Event foundation plus the five-item core navigation shell. Keep Workspace-level membership/invitation management on its existing Workspace surface. Do not use WorkspaceDetail as the Team destination. No Team CRUD, Team data model, or Team-specific authorization is authorized in Phase 6; if no genuine Team destination exists, use an honest not-yet-available state for the Team navigation item, or stop and report if a safe implementation would require an unapproved route/domain contract. Asset remains an honest Phase 8 unavailable state.
 
 Specific URL paths are **engineering proposals only**, not owner-approved product architecture. Before implementation, inspect the complete route tree and existing navigation conventions, then propose the least disruptive route arrangement. Preserve all existing URLs and behavior. If a path collision, domain-model gap, or need to move/replace an existing route is discovered, stop and report it; do not silently overwrite or break an existing route.
 
-hiRider recruitment/service marketplace workflows, Team-model expansion, IMS modules, all store/commerce experiences and Hanielberg IO integration are outside Phase 6 unless separately authorized by their governing phase/decision.
+hiRider is a separate portal; its recruitment/service-offer workflows are outside Phase 6. Team-model expansion, IMS modules, all store/commerce experiences and Hanielberg IO integration are also outside Phase 6 unless separately authorized by their governing phase/decision.
 ## Workstream 6-A — Isolated preflight and current-state confirmation
 
 1. Confirm the workspace HEAD exactly matches the owner/ChatGPT-supplied workspace-start SHA. Verify that it descends from implementation source baseline `8283e19945fbd852742f42d6ae7618e829caab94`; the only permitted source-to-workspace-start changes are the four governance files explicitly allowlisted in `PHASE_6_ZAI_EXECUTION_PROMPT.md`, with their complete contents independently checked by the owner/ChatGPT before handoff. If any condition fails, stop and report the actual HEAD and diff.
