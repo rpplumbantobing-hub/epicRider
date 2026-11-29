@@ -16,9 +16,9 @@ There are two different baselines. Do not conflate them:
 **B. Phase 6 implementation source baseline and permitted governance revision**
 - Canonical source baseline: `8283e19945fbd852742f42d6ae7618e829caab94`.
 - This is the immutable repository source baseline on which the Phase 6 governance pack was published. The Phase 6 implementation must preserve its Phase 4/5 behavior and begin from this source state.
-- The approved governance-only correction to this execution prompt is identified by Git blob SHA `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
+- The approved governance-only correction to this execution prompt is identified by the stable in-file revision marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
 - The actual implementation workspace must be created from the canonical `main` HEAD explicitly supplied by the owner/ChatGPT at handoff. Record that exact workspace-start SHA; do not assume it will remain `8283e19`.
-- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed path is this execution prompt, and its blob must equal the approved SHA above. Any other changed path, unexpected commit, or different prompt blob is a STOP condition. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
+- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed path is this execution prompt, and the file must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or different prompt blob is a STOP condition. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
 - The four commits from the Entry Gate evidence baseline to the source baseline contain publication of the Phase 6 governance pack and related documentation updates. The Phase 6 files listed below therefore must be read from the workspace-start commit, not from `bec9911`.
 
 **Required Phase 6 documents at the workspace-start commit**
@@ -32,7 +32,7 @@ There are two different baselines. Do not conflate them:
 First verify all workspace baselines and the working tree:
 1. The workspace HEAD must exactly equal the owner/ChatGPT-supplied workspace-start SHA recorded at handoff.
 2. That commit must descend from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-3. The diff from source baseline to workspace-start must contain only `PHASE_6_ZAI_EXECUTION_PROMPT.md`, whose blob must equal `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`.
+3. The diff from source baseline to workspace-start must contain only `PHASE_6_ZAI_EXECUTION_PROMPT.md`, which must contain the exact in-file revision marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`.
 4. The working tree must be clean.
 5. All required Phase 6 documents and `AGENTS.md` must be present at workspace-start.
 
@@ -176,7 +176,7 @@ Run full Phase 4/5 regression and targeted Phase 6 tests. No skipped/focused tes
 ### Required final response from z.ai
 
 Return:
-1. exact historical Entry Gate evidence baseline, exact implementation source baseline, approved prompt blob SHA, owner-supplied workspace-start HEAD, and final working HEAD;
+1. exact historical Entry Gate evidence baseline, exact implementation source baseline, approved prompt revision marker, owner-supplied workspace-start HEAD, and final working HEAD;
 2. list of changed/new files and concise diff summary;
 3. schema/migration review and migration test evidence;
 4. authorization matrix results including negative tests;
