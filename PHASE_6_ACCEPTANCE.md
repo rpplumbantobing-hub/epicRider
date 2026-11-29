@@ -17,7 +17,7 @@
 | A3 | Event Assignment is a separate relation from User, Membership and Role | Prisma schema + FK/unique constraints + tests | NOT ASSESSED |
 | A4 | Owner can manage events and assignments; non-owner member sees only assigned events | policy/guard + HTTP integration matrix | NOT ASSESSED |
 | A5 | Member with multiple assignments can switch event context; every target is re-authorized server-side | UI test + negative API tests | NOT ASSESSED |
-| A6 | Five core navigation labels/locations are represented consistently: Home/Event/Asset/Team/Profile | IA map + navigation test + desktop/mobile screenshots | NOT ASSESSED |
+| A6 | Owner-approved IA map defines one canonical location for each core navigation item; Home/Event/Asset/Team/Profile labels and destinations are represented consistently | Explicit owner approval recorded in the IA map section of `PHASE_6_IMPLEMENTATION_PLAN.md` + navigation tests + desktop/mobile screenshots | NOT ASSESSED |
 | A7 | Asset navigation is an honest Phase 8 unavailable state; no fake asset CRUD/data | UI test + manual anti-mock review | NOT ASSESSED |
 | A8 | Existing Team/membership and Profile/account routes remain reachable and regressions pass | route/component/integration tests | NOT ASSESSED |
 | A9 | REQ-003 is not marked fully VERIFIED while Asset functionality remains deferred | traceability + roadmap review | NOT ASSESSED |
