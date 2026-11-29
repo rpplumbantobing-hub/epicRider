@@ -3,18 +3,33 @@
 
 You are implementing Phase 6 of epicRider in the existing z.ai workspace. The owner has explicitly authorized Phase 6 after the Entry Gate and Acceptance Pack were prepared and verified.
 
-### Canonical baseline — mandatory
+### Canonical baselines — mandatory distinction
 
+There are two different baselines. Do not conflate them:
+
+**A. Entry Gate evidence baseline (historical; immutable evidence reference)**
 - Repository: `rpplumbantobing-hub/epicRider`
+- Canonical branch at gate verification: `main`
+- Entry Gate evidence commit: `bec9911862470796354e3175486b36d1b9d4a75e`
+- This is the historical source baseline against which the Entry Gate findings and owner authorization were recorded. Keep it as evidence; do not rewrite the Entry Gate or pretend the later documents existed at this commit.
+
+**B. Phase 6 implementation baseline (required workspace source)**
 - Canonical branch: `main`
-- Required baseline commit: `bec9911862470796354e3175486b36d1b9d4a75e`
+- Required implementation commit: `8283e19945fbd852742f42d6ae7618e829caab94`
+- The implementation workspace must be based on this exact commit, which is the canonical `main` head after the Phase 6 Entry Gate/Acceptance Pack was merged.
+- The four commits from the Entry Gate evidence baseline to this implementation baseline contain the publication of the Phase 6 governance pack and related documentation updates. The Phase 6 files listed below therefore must be read from the implementation baseline, not from `bec9911`.
+
+**Required Phase 6 documents at the implementation baseline**
 - Entry gate: `PHASE_6_ENTRY_GATE.md`
 - Acceptance: `PHASE_6_ACCEPTANCE.md`
 - Plan: `PHASE_6_IMPLEMENTATION_PLAN.md`
 - Traceability: `PHASE_6_TRACEABILITY.md`
-- Governing rules: `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
+- Execution prompt: `PHASE_6_ZAI_EXECUTION_PROMPT.md`
+- Governing rules: `AGENTS.md`, `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
 
-First verify the workspace HEAD and working tree. If the source baseline is not exactly the required commit or contains unreviewed changes, STOP and report the actual state. Do not silently rebase, reset, clean or overwrite the workspace.
+First verify the workspace HEAD and working tree. The source workspace HEAD must be exactly `8283e19945fbd852742f42d6ae7618e829caab94`, with a clean working tree. If either condition is not met, STOP and report the actual HEAD, branch and working-tree status. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
+
+The Entry Gate's historical baseline remains `bec9911`; the implementation workspace baseline is `8283e19`. This distinction is a documentation correction only: it does not reopen or re-run owner authorization, change the approved Phase 6 scope, change acceptance criteria, ratify an ADR, or close an OD.
 
 ### Absolute operating rules
 
@@ -99,10 +114,12 @@ Do NOT implement:
 ### Required work sequence
 
 **Stage 1 — Preflight**
-- Verify exact HEAD, clean status, tree and existing app routes.
-- Inspect relevant docs and existing patterns again; report any drift from the baseline.
+- Verify repository identity, branch, exact implementation HEAD `8283e19945fbd852742f42d6ae7618e829caab94`, clean status and tree.
+- Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
+- Confirm that all required Phase 6 documents and `AGENTS.md` are present at the implementation baseline. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
+- Inspect relevant docs and existing patterns again; report any drift from the implementation baseline.
 - Inventory all intended files and migration impacts before coding.
-- If any conflict with the gate is found, stop and report before changing files.
+- If the workspace HEAD, working tree, required documents, or any scope/governance rule conflicts with this prompt, stop and report before changing files.
 
 **Stage 2 — Design and migration**
 - Write a concise design note for Event/EventAssignment schema and API boundary.
@@ -148,7 +165,7 @@ Run full Phase 4/5 regression and targeted Phase 6 tests. No skipped/focused tes
 ### Required final response from z.ai
 
 Return:
-1. exact baseline HEAD and final working HEAD;
+1. exact historical Entry Gate evidence baseline, exact implementation baseline HEAD, and final working HEAD;
 2. list of changed/new files and concise diff summary;
 3. schema/migration review and migration test evidence;
 4. authorization matrix results including negative tests;
