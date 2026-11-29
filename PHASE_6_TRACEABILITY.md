@@ -8,7 +8,7 @@
 
 | Requirement / use case | Phase 6 slice | Planned implementation boundary | Planned verification | Deferred / limitation |
 |---|---|---|---|---|
-| REQ-003 | Home/Event + five-item core navigation shell | workspace Home, Event list/detail/create; Asset explicit unavailable state; reuse Team/Profile | route/component/HTTP tests, IA map, screenshots | Full five-page end-to-end capability remains PARTIAL until Asset Phase 8 |
+| REQ-003 | Home/Event + five-item core navigation shell | workspace Home, Event list/detail/create; Asset explicit unavailable state; Team item shows honest not-yet-available state if no genuine Team destination exists; preserve Workspace membership/invitations separately and Profile/account behavior | route/component/HTTP tests, IA map, screenshots | Full five-destination end-to-end capability remains PARTIAL until Asset Phase 8 and a separately approved/implemented Team destination |
 | REQ-007 | active event context and safe switch | visible event context + picker for multiple active assignments; revalidate server-side | multi-assignment integration/UI tests; cross-event negative tests | Offline/stale draft queue is OD-07; unsaved draft warning only if a real draft flow exists |
 | REQ-050 | runtime event assignment boundary | EventAssignment links Membership to Event; active membership + assignment required for non-owner reads | DB constraints, policy/API matrix, IDOR tests | OD-130 overlap policy remains OPEN |
 | UC-1006 | assign crew and switch context | owner assigns active workspace membership; member sees own assignments; revoke is auditable | create/revoke/switch integration and UI tests | no schedule-conflict rule, no new Event Manager role |
