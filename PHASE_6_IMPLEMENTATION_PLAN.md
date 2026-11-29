@@ -1,18 +1,21 @@
 # PHASE 6 IMPLEMENTATION PLAN — epicRider
 
-**Baseline:** `bec9911862470796354e3175486b36d1b9d4a75e`  
+**Entry Gate evidence baseline:** `bec9911862470796354e3175486b36d1b9d4a75e` (historical gate/preflight evidence; not the implementation checkout)  
+**Implementation source baseline:** `8283e19945fbd852742f42d6ae7618e829caab94` (canonical source/runtime baseline after publication of the Phase 6 governance pack)  
+**Workspace-start HEAD:** exact canonical `main` SHA supplied by the owner/ChatGPT at execution handoff; it must descend from the implementation source baseline and contain only the approved governance-document delta recorded in the execution prompt  
 **Gate:** `PHASE_6_ENTRY_GATE.md` — PASS WITH LIMITATIONS  
 **Acceptance:** `PHASE_6_ACCEPTANCE.md`  
 **Status:** Authorized to start after gate-pack verification; implementation not yet evidenced.
 
 ## Workstream 6-A — Isolated preflight and current-state confirmation
 
-1. Confirm the z.ai workspace is based on canonical main `bec9911862470796354e3175486b36d1b9d4a75e`; if it is not, stop and report actual HEAD and diff.
-2. Inspect current route map, schema, migration lock/provider, authorization guards, role presets, audit service, i18n dictionaries, workspace membership services and tests.
-3. Confirm no Event/EventAssignment implementation has appeared since the baseline. If code has changed, re-run the scope and dependency review before continuing.
-4. Create an isolated working copy/branch in the z.ai workspace. Do not write to GitHub, push, create a PR or merge.
+1. Confirm the workspace HEAD exactly matches the owner/ChatGPT-supplied workspace-start SHA. Verify that it descends from implementation source baseline `8283e19945fbd852742f42d6ae7618e829caab94`; the only permitted source-to-workspace-start changes are the four governance files explicitly allowlisted in `PHASE_6_ZAI_EXECUTION_PROMPT.md`, with their complete contents independently checked by the owner/ChatGPT before handoff. If any condition fails, stop and report the actual HEAD and diff.
+2. Separately record Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
+3. Inspect current route map, schema, migration lock/provider, authorization guards, role presets, audit service, i18n dictionaries, workspace membership services and tests.
+4. Confirm no Event/EventAssignment implementation has appeared since the implementation source baseline. If code has changed, re-run the scope and dependency review before continuing.
+5. Create an isolated working copy/branch in the z.ai workspace. Do not write to GitHub, push, create a PR or merge.
 
-**Exit:** preflight inventory and exact baseline recorded; no unrelated changes.
+**Exit:** preflight inventory, historical gate baseline, implementation source baseline and exact workspace-start SHA recorded; no unrelated changes.
 
 ## Workstream 6-B — Domain and persistence foundation
 
