@@ -26,7 +26,7 @@ This is a closed set. No other portal, store, extension, capability, or channel 
 - Workspace owners/operators who need to recruit or find crew for their business and operational needs; and
 - crew/users who want to offer, showcase, promote or market their services, skills, capabilities and experience.
 
-The two sides must remain conceptually distinct: a Workspace recruitment opening/application is not the same thing as a crew/user service offering or profile. hiRider is not part of the epicRider three-tier selector or tier-specific core navigation. Any accepted recruitment must not silently create Workspace access; Workspace Membership and later Event Assignment remain separately authorized concepts.
+The two sides must remain conceptually distinct: a Workspace recruitment opening/application is not the same thing as a crew/user service offering or profile. hiRider is not part of the epicRider three-tier selector or tier-specific core navigation. This is the approved interpretation of UXR-01's hiRider navigation reference: it requires a separate hiRider portal IA, not an additional area in the miniRider/maxRider/ISOrider Workspace navigation. Any accepted recruitment must not silently create Workspace access; Workspace Membership and later Event Assignment remain separately authorized concepts.
 
 `taskRider` and `siteRider` remain extensions/capabilities, not license tiers. This IA clarification does not change their existing scope or authorize their implementation in Phase 6.
 
