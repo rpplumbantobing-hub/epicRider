@@ -131,9 +131,9 @@ hiRider is a separate portal; its recruitment/service-offer workflows are outsid
 
 ## Workstream 6-D — Workspace Home, Event UI and core navigation
 
-1. Keep public root `/` Showcase intact. Build workspace Home at the owner-approved destination in the IA map.
+1. Keep public root `/` Showcase intact. Build workspace Home at a route selected only after complete route-tree inspection; no concrete URL path is owner-approved by the conceptual IA.
 2. Implement the shared Home/Event/Asset/Team/Profile navigation principle from the owner-approved conceptual IA. Determine concrete routes only after route-tree inspection; do not treat proposed URLs as owner decisions. Team means internal teams within the Workspace, not the Workspace itself. Current verified route inventory: `/workspaces`, `/workspaces/[workspaceId]` (Workspace-level membership/invitation `WorkspaceDetail`), `/invitations`, and `/account`; do not assume a dedicated Team route or complete Team-management UX exists. Preserve all current membership/invitation and account/session behavior and legacy URLs.
-3. Asset page is an explicit Phase 8 unavailable state at the owner-approved destination, not fake CRUD or sample data.
+3. Asset navigation is an explicit Phase 8 unavailable state at a route selected after route-tree inspection; no concrete URL path is owner-approved. Do not add fake CRUD or sample data.
 4. Event list/create/detail screens use server-authorized data. Member sees only assigned events; owner sees the workspace event list.
 5. Show current event context and a safe switcher for multi-assigned members. Switching revalidates on the server.
 6. Dashboard shows only actual event/membership data. Do not fabricate tasks/assets. Do not invent quota numbers. License summary only if a safe permissioned data path exists.
