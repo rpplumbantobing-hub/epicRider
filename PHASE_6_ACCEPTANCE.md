@@ -3,7 +3,7 @@
 **Phase:** 6 — Home/dashboard & event foundation  
 **Acceptance status:** NOT ASSESSED (criteria prepared before implementation)  
 **Entry gate:** `PHASE_6_ENTRY_GATE.md` — PASS WITH LIMITATIONS  
-**Baseline:** `main` @ `bec9911862470796354e3175486b36d1b9d4a75e`  
+**Entry Gate evidence baseline:** `main` @ `bec9911862470796354e3175486b36d1b9d4a75e` (historical gate/preflight evidence; not the implementation workspace checkout)  
 **Owner authorization:** 2026-11-24, conditional on verified Entry Gate and Acceptance Pack.
 
 > This is an acceptance specification, not evidence of implementation. Each criterion must be marked PASS / FAIL / BLOCKED / NOT TESTED with exact test/evidence paths. No checkmark is evidence by itself.
