@@ -32,8 +32,8 @@ There are two different baselines. Do not conflate them:
 **Owner-approved conceptual IA — mandatory boundary**
 - The owner approved the conceptual product/workspace IA in the ChatGPT conversation dated **2026-11-30**. Approval evidence and the complete boundary are recorded in the `Product and workspace information architecture — OWNER-APPROVED CONCEPTUAL MAP` section of `PHASE_6_IMPLEMENTATION_PLAN.md`.
 - The approved model has exactly three license tiers: `miniRider`, `maxRider`, and `ISOrider`. `hiRider` is a separate recruitment/service-offering portal, not a license tier or a tier capability. `taskRider` and `siteRider` remain extensions/capabilities, not tiers.
-- A Workspace represents the business/operating organization and may contain multiple Teams. A Team is an internal unit within a Workspace. Do not conflate Workspace with Team or treat the existing Workspace-level membership/invitation page as proven full Team-management UX.
-- Shared epicRider workspace core navigation is Home/Event/Asset/Team/Profile across all three tiers. Tier/extension/permission/phase rules may gate capabilities. ISOrider IMS navigation is additive only in its authorized phases.
+- A Workspace represents the business/operating organization and may contain multiple Teams. A Team is an internal unit within a Workspace. Do not conflate Workspace with Team or treat the existing Workspace-level membership/invitation page as proven full Team-management UX. Phase 6 does not authorize a Team data model, Team CRUD, or Team-specific permissions.
+- Shared epicRider Workspace core navigation is Home/Event/Asset/Team/Profile across all three tiers. Tier/extension/permission/phase rules may gate capabilities. ISOrider IMS navigation is additive only in its authorized phases. hiRider has a separate portal IA and is not part of this tier navigation.
 - Public Website, Developer Portal (hanielberg.com), License & Extension Shop, Public Store and Developer Equipment Store are separate platform/channel surfaces, not workspace core navigation. Developer Equipment Store content/control is centralized through Hanielberg IO; no such integration or commerce work is authorized in Phase 6.
 - The owner approved the conceptual IA, **not concrete URL paths, schema changes, new roles, unresolved decisions, or Phase 6 scope expansion**. Treat URL choices as engineering proposals after route-tree inspection.
 - If this approval evidence or the approved conceptual map is missing, contradictory, or altered, STOP before implementation and report the discrepancy. The 2026-11-24 Phase 6 authorization does not authorize work outside its bounded scope.
@@ -67,7 +67,7 @@ Implement only:
 - Basic Event foundation: create, list and read event detail.
 - EventAssignment foundation: owner assigns an existing ACTIVE workspace Membership; owner revokes assignment.
 - Event context indicator and safe switcher for members with multiple assignments.
-- Shared core navigation Home/Event/Asset/Team/Profile. Team means internal teams within a Workspace; preserve existing Workspace-level membership/invitation behavior but do not misrepresent it as full Team management. Preserve Profile/account functionality. Asset page is an honest unavailable state until Phase 8.
+- Shared core navigation Home/Event/Asset/Team/Profile. Team means internal teams within a Workspace; preserve existing Workspace-level membership/invitation behavior as a separate Workspace-level surface. Do not redirect the Team item to `/workspaces/[workspaceId]` or present WorkspaceDetail as Team management. No Team model, CRUD or Team-specific permission is authorized in Phase 6. If no genuine Team destination exists in the verified baseline, keep the Team item in the shell and show an honest not-yet-available state; if that cannot be done without inventing a route/domain contract, STOP and report. Preserve Profile/account functionality using the verified existing route. Asset page is an honest unavailable state until Phase 8.
 - Real-data dashboard summaries only.
 
 Do NOT implement:
@@ -158,7 +158,7 @@ Do NOT implement:
 
 **Stage 4 — UI**
 - Implement workspace Home, Event list/create/detail, context switcher and five-item navigation shell.
-- Reuse Team/Profile routes; Asset is an explicit Phase 8 unavailable page.
+- Preserve the existing Profile/account route. Do not assume a Team route exists and do not reuse WorkspaceDetail as Team. No Team management is implemented in Phase 6; use an honest not-yet-available state for the Team navigation item if no genuine Team destination exists, or STOP and report if a safe destination requires an unapproved route/domain decision. Asset is an explicit Phase 8 unavailable page.
 - Keep public landing unchanged.
 - Verify ID/EN and all relevant UI states at target breakpoints.
 
