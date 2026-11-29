@@ -18,7 +18,7 @@ There are two different baselines. Do not conflate them:
 - This is the immutable repository source baseline on which the Phase 6 governance pack was published. The Phase 6 implementation must preserve its Phase 4/5 behavior and begin from this source state.
 - The approved governance-only correction to this execution prompt is identified by the stable in-file revision marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
 - The actual implementation workspace must be created from the canonical `main` HEAD explicitly supplied by the owner/ChatGPT at handoff. Record that exact workspace-start SHA; do not assume it will remain `8283e19`.
-- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed path is this execution prompt, and the file must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or different prompt blob is a STOP condition. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
+- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed path is this execution prompt, and the file must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or missing/different revision marker is a STOP condition. Before handoff, the owner/ChatGPT must independently compare the complete prompt file with the reviewed PR version; the exact workspace-start SHA then pins the complete workspace tree. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
 - The four commits from the Entry Gate evidence baseline to the source baseline contain publication of the Phase 6 governance pack and related documentation updates. The Phase 6 files listed below therefore must be read from the workspace-start commit, not from `bec9911`.
 
 **Required Phase 6 documents at the workspace-start commit**
@@ -36,7 +36,7 @@ First verify all workspace baselines and the working tree:
 4. The working tree must be clean.
 5. All required Phase 6 documents and `AGENTS.md` must be present at workspace-start.
 
-If any condition is not met, STOP and report the actual HEAD, branch, working-tree status, ancestry result, changed paths and prompt blob. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance. The source baseline `8283e19` remains the code baseline; the approved prompt blob is the sole permitted governance-only delta; the owner-supplied workspace-start SHA identifies the exact checkout used.
+If any condition is not met, STOP and report the actual HEAD, branch, working-tree status, ancestry result, changed paths and prompt blob. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance. The source baseline `8283e19` remains the code baseline; the approved prompt file is the sole permitted governance-only delta; the owner-supplied workspace-start SHA identifies the exact checkout used.
 
 The Entry Gate's historical baseline remains `bec9911`. This baseline clarification is a documentation correction only: it does not reopen or re-run owner authorization, change the approved Phase 6 scope, change acceptance criteria, ratify an ADR, or close an OD.
 
@@ -125,7 +125,7 @@ Do NOT implement:
 **Stage 1 — Preflight**
 - Verify repository identity, branch, exact owner/ChatGPT-supplied workspace-start HEAD, clean status and tree.
 - Verify that workspace-start descends from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-- Verify that the only source-to-workspace-start path change is `PHASE_6_ZAI_EXECUTION_PROMPT.md` and that its blob equals `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`.
+- Verify that the only source-to-workspace-start path change is `PHASE_6_ZAI_EXECUTION_PROMPT.md` and that the file contains `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`.
 - Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
 - Confirm that all required Phase 6 documents and `AGENTS.md` are present at workspace-start. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
 - Inspect relevant docs and existing patterns again; report any drift from the implementation baseline.
