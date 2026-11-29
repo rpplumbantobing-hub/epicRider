@@ -29,6 +29,11 @@ There are two different baselines. Do not conflate them:
 - Execution prompt: `PHASE_6_ZAI_EXECUTION_PROMPT.md`
 - Governing rules: `AGENTS.md`, `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
 
+**Mandatory owner approval before any Phase 6 implementation**
+- The IA map section in `PHASE_6_IMPLEMENTATION_PLAN.md` must explicitly state `APPROVED BY OWNER` and include the owner's approval evidence/date.
+- If the IA map is `PROPOSED`, absent, or ambiguous, STOP before changing any Phase 6 files. The 2026-11-24 Phase 6 authorization does not imply approval of the IA map.
+- Preserve the verified route inventory in the plan. Do not assume that dedicated Team, Home, Event or Asset routes already exist; inspect the exact workspace-start route tree and preserve legacy behavior.
+
 First verify all workspace baselines and the working tree:
 1. The workspace HEAD must exactly equal the owner/ChatGPT-supplied workspace-start SHA recorded at handoff.
 2. That commit must descend from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
@@ -128,6 +133,8 @@ Do NOT implement:
 - Verify that the only source-to-workspace-start path changes are the four explicitly allowlisted Phase 6 governance files, with the execution prompt containing `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
 - Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
 - Confirm that all required Phase 6 documents and `AGENTS.md` are present at workspace-start. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
+- Verify explicit `APPROVED BY OWNER` status and evidence for the IA map section in `PHASE_6_IMPLEMENTATION_PLAN.md`; if not approved, STOP before any Phase 6 file changes.
+- Verify that the current route tree matches the route inventory in the plan; do not invent existing routes or overwrite legacy membership/account behavior.
 - Inspect relevant docs and existing patterns again; report any drift from the implementation baseline.
 - Inventory all intended files and migration impacts before coding.
 - If the workspace HEAD, working tree, required documents, or any scope/governance rule conflicts with this prompt, stop and report before changing files.
