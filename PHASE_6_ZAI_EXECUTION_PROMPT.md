@@ -42,7 +42,7 @@ There are two different baselines. Do not conflate them:
 First verify all workspace baselines and the working tree:
 1. The workspace HEAD must exactly equal the owner/ChatGPT-supplied workspace-start SHA recorded at handoff.
 2. That commit must descend from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-3. The diff from source baseline to workspace-start must contain only these four paths: `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`; the execution prompt must contain marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. The owner/ChatGPT must verify all four complete file contents against the reviewed PR before handoff.
+3. The diff from source baseline to workspace-start must contain only these four paths: `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`; the execution prompt must contain marker `PHASE6-PROMPT-IA-CLARIFIED-R3-20261130`. The owner/ChatGPT must verify all four complete file contents against the reviewed PR before handoff.
 4. The working tree must be clean.
 5. All required Phase 6 documents and `AGENTS.md` must be present at workspace-start.
 
@@ -135,7 +135,7 @@ Do NOT implement:
 **Stage 1 — Preflight**
 - Verify repository identity, branch, exact owner/ChatGPT-supplied workspace-start HEAD, clean status and tree.
 - Verify that workspace-start descends from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-- Verify that the only source-to-workspace-start path changes are the four explicitly allowlisted Phase 6 governance files, with the execution prompt containing `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
+- Verify that the only source-to-workspace-start path changes are the four explicitly allowlisted Phase 6 governance files, with the execution prompt containing `PHASE6-PROMPT-IA-CLARIFIED-R3-20261130`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
 - Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
 - Confirm that all required Phase 6 documents and `AGENTS.md` are present at workspace-start. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
 - Verify explicit `APPROVED BY OWNER` status and evidence for the IA map section in `PHASE_6_IMPLEMENTATION_PLAN.md`; if not approved, STOP before any Phase 6 file changes.
