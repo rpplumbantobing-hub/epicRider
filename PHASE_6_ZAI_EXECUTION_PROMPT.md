@@ -16,9 +16,9 @@ There are two different baselines. Do not conflate them:
 **B. Phase 6 implementation source baseline and permitted governance revision**
 - Canonical source baseline: `8283e19945fbd852742f42d6ae7618e829caab94`.
 - This is the immutable repository source baseline on which the Phase 6 governance pack was published. The Phase 6 implementation must preserve its Phase 4/5 behavior and begin from this source state.
-- The approved governance-only correction to this execution prompt is identified by the stable in-file revision marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
+- The approved governance-only correction to this execution prompt is identified by the stable in-file revision marker `PHASE6-PROMPT-IA-CLARIFIED-R4-20261130`. This prompt revision may be present in the workspace even though it was committed after the source baseline.
 - The actual implementation workspace must be created from the canonical `main` HEAD explicitly supplied by the owner/ChatGPT at handoff. Record that exact workspace-start SHA; do not assume it will remain `8283e19`.
-- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed paths are `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`. The execution prompt must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or missing/different marker is a STOP condition. Before handoff, the owner/ChatGPT must independently compare the complete contents of all four files with the reviewed PR versions; the exact workspace-start SHA then pins the complete workspace tree. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
+- The workspace-start commit must descend from the source baseline. Comparing the source baseline to workspace-start, the only permitted changed paths are `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, `PHASE_6_ACCEPTANCE.md`, `UX_REQUIREMENTS.md`, and `REQUIREMENTS.md`. The execution prompt must contain the exact approved in-file revision marker above. Any other changed path, unexpected commit, or missing/different marker is a STOP condition. Before handoff, the owner/ChatGPT must independently compare the complete contents of all six files with the reviewed PR versions; the exact workspace-start SHA then pins the complete workspace tree. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance.
 - The four commits from the Entry Gate evidence baseline to the source baseline contain publication of the Phase 6 governance pack and related documentation updates. The Phase 6 files listed below therefore must be read from the workspace-start commit, not from `bec9911`.
 
 **Required Phase 6 documents at the workspace-start commit**
@@ -27,16 +27,27 @@ There are two different baselines. Do not conflate them:
 - Plan: `PHASE_6_IMPLEMENTATION_PLAN.md`
 - Traceability: `PHASE_6_TRACEABILITY.md`
 - Execution prompt: `PHASE_6_ZAI_EXECUTION_PROMPT.md`
+- Requirements: `REQUIREMENTS.md`, `UX_REQUIREMENTS.md`
 - Governing rules: `AGENTS.md`, `MASTER_CONTROL.md`, `ROADMAP.md`, `PHASE_STATUS.md`, `HANDOFF.md`
+
+**Owner-approved conceptual IA — mandatory boundary**
+- The owner approved the conceptual product/workspace IA in the ChatGPT conversation dated **2026-11-30**. Approval evidence and the complete boundary are recorded in the `Product and workspace information architecture — OWNER-APPROVED CONCEPTUAL MAP` section of `PHASE_6_IMPLEMENTATION_PLAN.md`.
+- The approved model has exactly three license tiers: `miniRider`, `maxRider`, and `ISOrider`. `hiRider` is a separate recruitment/service-offering portal, not a license tier or a tier capability. `taskRider` and `siteRider` remain extensions/capabilities, not tiers.
+- A Workspace represents the business/operating organization and may contain multiple Teams. A Team is an internal unit within a Workspace. Do not conflate Workspace with Team or treat the existing Workspace-level membership/invitation page as proven full Team-management UX. Phase 6 does not authorize a Team data model, Team CRUD, or Team-specific permissions.
+- Shared epicRider Workspace core navigation is Home/Event/Asset/Team/Profile across all three tiers. Tier/extension/permission/phase rules may gate capabilities. ISOrider IMS navigation is additive only in its authorized phases. hiRider has a separate portal IA and is not part of this tier navigation.
+- Public Website, Developer Portal (hanielberg.com), License & Extension Shop, Public Store and Developer Equipment Store are separate platform/channel surfaces, not workspace core navigation. Developer Equipment Store content/control is centralized through Hanielberg IO; no such integration or commerce work is authorized in Phase 6.
+- The owner approved the conceptual IA, **not concrete URL paths, schema changes, new roles, unresolved decisions, or Phase 6 scope expansion**. Treat URL choices as engineering proposals after route-tree inspection.
+- If this approval evidence or the approved conceptual map is missing, contradictory, or altered, STOP before implementation and report the discrepancy. The 2026-11-24 Phase 6 authorization does not authorize work outside its bounded scope.
+- Preserve the verified route inventory in the plan. Do not assume dedicated Team, Home, Event or Asset routes already exist; inspect the exact workspace-start route tree and preserve legacy behavior.
 
 First verify all workspace baselines and the working tree:
 1. The workspace HEAD must exactly equal the owner/ChatGPT-supplied workspace-start SHA recorded at handoff.
 2. That commit must descend from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-3. The diff from source baseline to workspace-start must contain only these four paths: `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, and `PHASE_6_ACCEPTANCE.md`; the execution prompt must contain marker `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`. The owner/ChatGPT must verify all four complete file contents against the reviewed PR before handoff.
+3. The diff from source baseline to workspace-start must contain only these six paths: `PHASE_6_ZAI_EXECUTION_PROMPT.md`, `PHASE_6_IMPLEMENTATION_PLAN.md`, `PHASE_6_TRACEABILITY.md`, `PHASE_6_ACCEPTANCE.md`, `UX_REQUIREMENTS.md`, and `REQUIREMENTS.md`; the execution prompt must contain marker `PHASE6-PROMPT-IA-CLARIFIED-R4-20261130`. The owner/ChatGPT must verify all six complete file contents against the reviewed PR before handoff.
 4. The working tree must be clean.
 5. All required Phase 6 documents and `AGENTS.md` must be present at workspace-start.
 
-If any condition is not met, STOP and report the actual HEAD, branch, working-tree status, ancestry result, changed paths and prompt blob. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance. The source baseline `8283e19` remains the code baseline; these four explicitly allowlisted Phase 6 governance files are the only permitted governance-only delta; the owner-supplied workspace-start SHA identifies the exact checkout used.
+If any condition is not met, STOP and report the actual HEAD, branch, working-tree status, ancestry result, changed paths and prompt blob. Do not silently rebase, reset, clean, checkout over, overwrite or otherwise mutate the workspace to force compliance. The source baseline `8283e19` remains the code baseline; these six explicitly allowlisted Phase 6 governance/requirement files are the only permitted governance-only delta; the owner-supplied workspace-start SHA identifies the exact checkout used.
 
 The Entry Gate's historical baseline remains `bec9911`. This baseline clarification is a documentation correction only: it does not reopen or re-run owner authorization, change the approved Phase 6 scope, change acceptance criteria, ratify an ADR, or close an OD.
 
@@ -46,7 +57,7 @@ The Entry Gate's historical baseline remains `bec9911`. This baseline clarificat
 2. Do not force-push, rewrite history, delete branches/tags, reset shared work, or use destructive migration commands.
 3. Never run `prisma db push`, `prisma migrate reset`, `--accept-data-loss`, or modify historical migration files. Review new additive SQL and apply only to isolated test databases using `prisma migrate deploy`.
 4. Do not edit/ratify ADRs or ODs; do not invent REQ/ADR/OD IDs. Phase 2 remains PARTIAL.
-5. Do not modify product taxonomy: only miniRider, maxRider, ISOrider are license tiers; totalRider remains retired; hiRider is not a tier; taskRider/siteRider are not tiers.
+5. Preserve the approved product taxonomy: exactly miniRider, maxRider and ISOrider are license tiers; totalRider remains retired; hiRider is a separate recruitment/service-offering portal, not a tier or tier capability; taskRider/siteRider are extensions/capabilities, not tiers.
 6. Preserve all Phase 4 identity/session/workspace/membership/invitation/security behavior and all Phase 5 licensing/entitlement/lifecycle/shop behavior. Extend additively and prove regression.
 7. No secrets, real credentials, production data or private user data in code, logs, screenshots, archives or reports.
 
@@ -57,7 +68,7 @@ Implement only:
 - Basic Event foundation: create, list and read event detail.
 - EventAssignment foundation: owner assigns an existing ACTIVE workspace Membership; owner revokes assignment.
 - Event context indicator and safe switcher for members with multiple assignments.
-- Core navigation Home/Event/Asset/Team/Profile. Reuse current Team/membership and Profile/account functionality. Asset page is an honest unavailable state until Phase 8.
+- Shared core navigation Home/Event/Asset/Team/Profile. Team means internal teams within a Workspace; preserve existing Workspace-level membership/invitation behavior as a separate Workspace-level surface. Do not redirect the Team item to `/workspaces/[workspaceId]` or present WorkspaceDetail as Team management. No Team model, CRUD or Team-specific permission is authorized in Phase 6. If no genuine Team destination exists in the verified baseline, keep the Team item in the shell and show an honest not-yet-available state; if that cannot be done without inventing a route/domain contract, STOP and report. Preserve Profile/account functionality using the verified existing route. Asset page is an honest unavailable state until Phase 8.
 - Real-data dashboard summaries only.
 
 Do NOT implement:
@@ -104,12 +115,12 @@ Do NOT implement:
 
 ### Home/dashboard truthfulness
 
-- Keep public root `/` Showcase intact; workspace Home must be a separate workspace-scoped route.
+- Keep public root `/` Showcase intact; workspace Home must be a separate workspace-scoped route. A Workspace is the business organization and may contain multiple Teams; never use Workspace and Team as synonyms.
 - Use only real server-side tenant-scoped data. No seeded/demo/mock events, tasks, assets or charts.
 - Tasks are Phase 10; asset data is Phase 8. Do not show fake counts.
 - Quota values remain TBD; show no invented numeric limit. If useful, show current active member count and clearly label quota as not yet determined.
 - Show license/tier only if a safe authorized server-side read path exists. Otherwise omit or render an honest unavailable state.
-- Preserve existing workspace list, membership/team and account/profile routes. Avoid breaking legacy URLs.
+- Preserve existing Workspace list, Workspace-level membership/invitation, and account/profile routes. Do not assume the current WorkspaceDetail page is a complete Team-management experience. Avoid breaking legacy URLs.
 
 ### UX and quality
 
@@ -125,9 +136,11 @@ Do NOT implement:
 **Stage 1 — Preflight**
 - Verify repository identity, branch, exact owner/ChatGPT-supplied workspace-start HEAD, clean status and tree.
 - Verify that workspace-start descends from source baseline `8283e19945fbd852742f42d6ae7618e829caab94`.
-- Verify that the only source-to-workspace-start path changes are the four explicitly allowlisted Phase 6 governance files, with the execution prompt containing `PHASE6-PROMPT-BASELINE-RECONCILE-R2-20261129`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
+- Verify that the only source-to-workspace-start path changes are the six explicitly allowlisted Phase 6 governance/requirement files, with the execution prompt containing `PHASE6-PROMPT-IA-CLARIFIED-R4-20261130`; the owner/ChatGPT must verify their complete contents against the reviewed PR.
 - Separately record the historical Entry Gate evidence baseline `bec9911862470796354e3175486b36d1b9d4a75e`; do not use it as the implementation checkout.
 - Confirm that all required Phase 6 documents and `AGENTS.md` are present at workspace-start. Do not expect the Phase 6 pack to exist at the historical Entry Gate evidence commit.
+- Verify explicit `APPROVED BY OWNER` status and evidence for the IA map section in `PHASE_6_IMPLEMENTATION_PLAN.md`; if not approved, STOP before any Phase 6 file changes.
+- Verify that the current route tree matches the route inventory in the plan; do not invent existing routes or overwrite legacy membership/account behavior.
 - Inspect relevant docs and existing patterns again; report any drift from the implementation baseline.
 - Inventory all intended files and migration impacts before coding.
 - If the workspace HEAD, working tree, required documents, or any scope/governance rule conflicts with this prompt, stop and report before changing files.
@@ -146,7 +159,7 @@ Do NOT implement:
 
 **Stage 4 — UI**
 - Implement workspace Home, Event list/create/detail, context switcher and five-item navigation shell.
-- Reuse Team/Profile routes; Asset is an explicit Phase 8 unavailable page.
+- Preserve the existing Profile/account route. Do not assume a Team route exists and do not reuse WorkspaceDetail as Team. No Team management is implemented in Phase 6; use an honest not-yet-available state for the Team navigation item if no genuine Team destination exists, or STOP and report if a safe destination requires an unapproved route/domain decision. Asset is an explicit Phase 8 unavailable page.
 - Keep public landing unchanged.
 - Verify ID/EN and all relevant UI states at target breakpoints.
 
